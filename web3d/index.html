@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b5e3b">
+<title>매장 실사 3D 상품 찾기</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/" } }
+</script>
+</head>
+<body>
+<header id="top">
+  <div class="brand">🏪 <span id="storeTitle">매장 3D 상품 찾기</span></div>
+  <div class="searchbox">
+    <input id="q" type="search" placeholder="상품명 검색 (예: 진라면, 서울우유)" autocomplete="off" enterkeyhint="search">
+    <button id="clearBtn" aria-label="지우기">✕</button>
+  </div>
+  <div id="chips"></div>
+</header>
+
+<div id="view"></div>
+<div id="legend"></div>
+<div id="hint"></div>
+<button id="resetBtn" title="매장 지도 처음 화면">⟲</button>
+<button id="modeBtn" title="매장 지도로 돌아가기" hidden>◀ 지도</button>
+<div id="loading" hidden>실사 3D 불러오는 중… <span id="loadPct"></span></div>
+
+<section id="sheet" class="collapsed" aria-live="polite">
+  <div class="grip" id="grip"></div>
+  <div id="sheetHead"><h2 id="sheetTitle">상품 검색 또는 진열대를 선택하세요</h2><span id="sheetSub"></span></div>
+  <div id="sheetBody"></div>
+</section>
+
+<div id="modal" hidden>
+  <div class="card">
+    <button class="close" id="modalClose" aria-label="닫기">✕</button>
+    <img id="mImg" alt="">
+    <h3 id="mName"></h3>
+    <dl id="mInfo"></dl>
+  </div>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
